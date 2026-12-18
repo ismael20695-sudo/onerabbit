@@ -25,14 +25,14 @@ export default function SharedImage({
         viewTransitionName: layoutId,
       }}
     >
-     <Image
-  src={src}
-  alt={alt}
-  fill
-  priority
-  sizes="100vw"
-  className="projectPhoto"
-/>
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        priority
+        sizes="100vw"
+        className="projectPhoto"
+      />
     </motion.div>
   );
 }

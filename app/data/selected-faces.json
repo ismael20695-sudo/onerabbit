@@ -1,0 +1,76 @@
+{
+  "hero": {
+    "src": "/images/ENCINA_11_04_2200401_1.jpg",
+    "positionX": 50,
+    "positionY": 50,
+    "scale": 1
+  },
+  "photos": [
+    {
+      "src": "/images/_MG_9154_1.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/564_1000000078695_564.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/ANGIE_7_07_2201133_1.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/672_8719797188465_672.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/BEA_14_10_2102050_1.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_1147.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/CLARA_2_07_2200964_1.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_8878.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/ENCINA_11_04_2200542_1.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/SARA_FUTURE_24_11_2102316_1.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/ANGIE_7_07_2201201.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    }
+  ]
+}

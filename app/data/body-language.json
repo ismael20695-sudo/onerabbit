@@ -1,0 +1,82 @@
+{
+  "hero": {
+    "src": "/images/HECTOR_10_9_2300501.jpg",
+    "positionX": 50,
+    "positionY": 50,
+    "scale": 1
+  },
+  "photos": [
+    {
+      "src": "/images/SOFI_12_09_2300142.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/HECTOR_10_9_2300059.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/SOFI_12_09_2300220.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/VICKY_14_05_2301945.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/HECTOR_10_9_2300463.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/VICKY_14_05_2302008.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/SOFI_12_09_2300859.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/VICKY_14_05_2302021.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/HECTOR_10_9_2300474.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/VICKY_14_05_2302055.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/VICKY_14_05_2302090.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/VICKY_14_05_2302132.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    }
+  ]
+}

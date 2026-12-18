@@ -1,0 +1,58 @@
+{
+  "hero": {
+    "src": "/images/ALBA_27_10_2301356.jpg",
+    "positionX": 50,
+    "positionY": 50,
+    "scale": 1
+  },
+  "photos": [
+    {
+      "src": "/images/_MG_5822.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/ALBA_27_10_2301569.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_1053.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/ANGIE_7_07_2201133_1.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_8878.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/ALBA_27_10_2301742.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_9023_1.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_9086_1.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    }
+  ]
+}

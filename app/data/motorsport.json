@@ -1,0 +1,130 @@
+{
+  "hero": {
+    "src": "/images/MOTORSPORT-HERO.jpg",
+    "positionX": 9,
+    "positionY": 48,
+    "scale": 1.31
+  },
+  "photos": [
+    {
+      "src": "/images/_MG_7848.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_7854.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_7978.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_7690.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/IMG_7932mov.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_7801.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_7796.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_7819.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_7826.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_7945.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_7907.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_7815.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_7860.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_7937.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/IMG_7947.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/IMG_7868.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/IMG_7889.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/_MG_7832.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/IMG_7885.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/IMG_7506.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    }
+  ]
+}

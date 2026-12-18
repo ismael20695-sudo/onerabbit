@@ -1,0 +1,58 @@
+{
+  "hero": {
+    "src": "/images/2_Adizero.jpg",
+    "positionX": 50,
+    "positionY": 50,
+    "scale": 1
+  },
+  "photos": [
+    {
+      "src": "/images/1000_BIRKENSTOCK.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/frascos_14_01_23-028.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/8_Adizero.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/DSC_9557.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/frascos_14_01_23-081.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/1_Canadagoose_4_5.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/5_Canadagoose_4_5.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    },
+    {
+      "src": "/images/1_197803822516.jpg",
+      "positionX": 50,
+      "positionY": 50,
+      "scale": 1
+    }
+  ]
+}

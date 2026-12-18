@@ -17,38 +17,44 @@ const en = {
     title: "SELECTED WORK",
     year: "2026",
 
-   portrait: {
-  number: "01 / EDITORIAL",
-  year: "2026",
-  title: ["Portrait", "Studies"],
-  category: "PORTRAIT / EDITORIAL",
-  view: "VIEW PROJECT ↗",
+    portrait: {
+      number: "01 / EDITORIAL",
+      year: "2026",
+      title: ["Portrait", "Studies"],
+      category: "PORTRAIT / EDITORIAL",
+      view: "VIEW PROJECT ↗",
 
-  project: {
-    introCategory: "EDITORIAL / PORTRAIT",
-    statement: [
+      project: {
+        introCategory: "EDITORIAL / PORTRAIT",
+        statement: [
+          "Faces, gesture,",
+          "light and tension.",
+        ],
+        client: "Independent",
+        infoCategory: "Editorial / Portrait",
+        location: "Madrid / León",
+        imageAlt: "Portrait Studies photography by ONERABBIT",
+        nextNumber: "02",
+        nextTitle: "Body\nLanguage",
+        nextCategory: "PORTRAIT / MOVEMENT",
+        nextHref: "/en/projects/body-language",
+      },
+    },
+
+    manifesto: [
       "Faces, gesture,",
       "light and tension.",
     ],
-    client: "Independent",
-    infoCategory: "Editorial / Portrait",
-    location: "Madrid / León",
-    imageAlt: "Portrait Studies photography by ONERABBIT",
-    nextNumber: "02",
-    nextTitle: "Body\nLanguage",
-    nextCategory: "PORTRAIT / MOVEMENT",
-    nextHref: "/en/projects/body-language",
-  },
-},
-
-    manifesto: ["Faces, gesture,", "light and tension."],
 
     body: {
       number: "02 / MOVEMENT",
       location: "MADRID · LEÓN",
       year: "2026",
       title: ["Body", "Language"],
-      description: ["Movement as structure.", "Gesture as form."],
+      description: [
+        "Movement as structure.",
+        "Gesture as form.",
+      ],
       category: "PORTRAIT / MOVEMENT",
       view: "VIEW PROJECT ↗",
 
@@ -100,32 +106,37 @@ const en = {
     },
 
     faces: {
-  number: "04 / FASHION",
-  subtitle: "PORTRAIT STUDY",
-  year: "2026",
-  title: ["Selected", "Faces"],
-  description: [
-    "Faces as identity,",
-    "gesture and presence.",
-  ],
-  view: "VIEW PROJECT ↗",
+      number: "04 / FASHION",
+      subtitle: "PORTRAIT STUDY",
+      year: "2026",
+      title: ["Selected", "Faces"],
+      description: [
+        "Faces as identity,",
+        "gesture and presence.",
+      ],
+      view: "VIEW PROJECT ↗",
 
-  project: {
-    introCategory: "FASHION / PORTRAIT",
-    statement: [
-      "Faces as identity,",
-      "gesture and presence.",
-    ],
-    client: "Independent",
-    infoCategory: "Fashion / Portrait",
-    location: "Madrid / León",
-    imageAlt: "Selected Faces fashion portrait photography by ONERABBIT",
-    nextNumber: "05",
-    nextTitle: "Motorsport",
-    nextCategory: "MOTORSPORT / RACING",
-    nextHref: "/en/projects/motorsport",
-  },
-},
+      project: {
+        introCategory: "FASHION / PORTRAIT",
+        statement: [
+          "Faces as identity,",
+          "gesture and presence.",
+        ],
+        client: "Independent",
+        infoCategory: "Fashion / Portrait",
+        location: "Madrid / León",
+        imageAlt:
+          "Selected Faces fashion portrait photography by ONERABBIT",
+        nextNumber: "05",
+        nextTitle: "Motorsport",
+        nextCategory: "MOTORSPORT / RACING",
+        nextHref: "/en/projects/motorsport",
+      },
+    },
+
+    /* =====================================================
+       MOTORSPORT
+       ===================================================== */
 
     motorsport: {
       number: "05 / MOTORSPORT",
@@ -133,28 +144,135 @@ const en = {
       year: "2026",
       title: "Motorsport",
       category: "RACING / DOCUMENTARY",
+
       description: [
         "Speed, pressure",
         "and mechanical rhythm.",
       ],
+
       detail: "BEHIND THE MACHINE",
       footer: "SELECTED MOTORSPORT",
       view: "VIEW PROJECT ↗",
 
-       project: {
+      editorial: {
+        intro: {
+          eyebrow: "PHOTOGRAPHY / EDITORIAL SERIES",
+
+          title: "MOTORSPORT",
+
+          description: [
+            "Speed, pressure",
+            "and mechanical",
+            "rhythm.",
+          ],
+
+          meta: "RACING / DOCUMENTARY",
+        },
+
+        statement: {
+          number: "01 / 06",
+
+          line:
+            "Motorsport is not only about the machine.",
+
+          body: [
+            "It is about pressure, repetition,",
+            "mechanical precision and the human",
+            "instinct to keep moving.",
+          ],
+
+          meta: [
+            "RALLY / RACING / DOCUMENTARY",
+            "MACHINE / DRIVER / TERRAIN",
+          ],
+        },
+
+        sections: {
+          machineDriver: {
+            number: "01",
+
+            title: [
+              "MACHINE",
+              "/ DRIVER",
+            ],
+
+            description: [
+              "The relationship between",
+              "driver and machine begins",
+              "before the race starts.",
+            ],
+          },
+
+          mechanicalRhythm: {
+            number: "02 / 06",
+
+            description: [
+              "Mechanical rhythm.",
+              "Repetition.",
+              "Speed.",
+            ],
+          },
+
+          humanPressure: {
+            number: "03 / 06",
+
+            title: [
+              "HUMAN",
+              "PRESSURE",
+            ],
+          },
+
+          machineDriverTerrain: {
+            number: "05 / 06",
+
+            description: [
+              "Machine.",
+              "Driver.",
+              "Terrain.",
+            ],
+          },
+
+          closing: {
+            number: "06 / 06",
+
+            title: [
+              "RACING",
+              "NEVER",
+              "STOPS.",
+            ],
+
+            meta: "ONERABBIT / 2026",
+          },
+        },
+      },
+
+      project: {
         introCategory: "MOTORSPORT / RACING",
+
         statement: [
           "Speed, machinery and human presence",
           "shaped by movement and competition.",
         ],
+
         client: "Independent",
+
         infoCategory: "Motorsport / Racing",
+
         location: "Spain",
-        imageAlt: "Motorsport racing photography by ONERABBIT",
+
+        imageAlt:
+          "Motorsport racing photography by ONERABBIT",
+
         nextNumber: "01",
-        nextTitle: "Portrait\nStudies",
-        nextCategory: "EDITORIAL / PORTRAIT",
-        nextHref: "/en/projects/portrait-studies",
+
+        nextTitle:
+          "Portrait\nStudies",
+
+        nextCategory:
+          "EDITORIAL / PORTRAIT",
+
+        nextHref:
+          "/en/projects/portrait-studies",
       },
     },
   },
@@ -171,10 +289,12 @@ const en = {
       "Working between León and Madrid. Available for editorial, commercial and independent projects.",
 
     focus: "FOCUS",
+
     focusValue:
       "Photography · Art Direction · Visual Direction",
 
     availableFor: "AVAILABLE FOR",
+
     availableForValue:
       "Campaigns · Editorial · Portrait · Product · Lookbooks",
 
@@ -186,12 +306,19 @@ const en = {
 
   contact: {
     number: "03",
+
     title: "CONTACT",
-    availability: "AVAILABLE WORLDWIDE",
 
-    intro: "Have a project in mind?",
+    availability:
+      "AVAILABLE WORLDWIDE",
 
-    heading: ["Let's make", "something visible."],
+    intro:
+      "Have a project in mind?",
+
+    heading: [
+      "Let's make",
+      "something visible.",
+    ],
 
     description: [
       "New projects, collaborations or just an idea.",
@@ -207,11 +334,13 @@ const en = {
       emailPlaceholder: "Your email",
 
       projectType: "Project type",
-      projectTypePlaceholder: "Select project type",
+      projectTypePlaceholder:
+        "Select project type",
 
       projectDate: "Project date",
 
       message: "Message",
+
       messagePlaceholder:
         "A few words about what you have in mind...",
 
@@ -235,8 +364,11 @@ const en = {
       },
     },
 
-       instagramStudio: "INSTAGRAM / STUDIO ↗",
-    instagramMotorsport: "INSTAGRAM / MOTORSPORT ↗",
+    instagramStudio:
+      "INSTAGRAM / STUDIO ↗",
+
+    instagramMotorsport:
+      "INSTAGRAM / MOTORSPORT ↗",
   },
 };
 

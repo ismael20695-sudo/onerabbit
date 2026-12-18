@@ -45,18 +45,19 @@ export default function Header({
 }: {
   content?: HeaderContent;
 }) {
-    const [scrollProgress, setScrollProgress] = useState(0);
-    const pathname = usePathname();
-const isEnglish = pathname.startsWith("/en");
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const pathname = usePathname();
 
-const projectHref = (href: string) =>
-  isEnglish ? `/en${href}` : href;
+  const isEnglish = pathname.startsWith("/en");
 
-const languageHref = isEnglish
-  ? pathname.replace(/^\/en(?=\/|$)/, "") || "/"
-  : pathname === "/"
-    ? "/en"
-    : `/en${pathname}`;
+  const projectHref = (href: string) =>
+    isEnglish ? `/en${href}` : href;
+
+  const languageHref = isEnglish
+    ? pathname.replace(/^\/en(?=\/|$)/, "") || "/"
+    : pathname === "/"
+      ? "/en"
+      : `/en${pathname}`;
 
   const [open, setOpen] = useState(false);
   const [workOpen, setWorkOpen] = useState(false);
@@ -66,14 +67,18 @@ const languageHref = isEnglish
       const start = 0;
       const end = 180;
 
-      const rawProgress = (window.scrollY - start) / (end - start);
+      const rawProgress =
+        (window.scrollY - start) / (end - start);
 
-const clamped = Math.min(1, Math.max(0, rawProgress));
+      const clamped = Math.min(
+        1,
+        Math.max(0, rawProgress)
+      );
 
-const eased =
-  clamped * clamped * (3 - 2 * clamped);
+      const eased =
+        clamped * clamped * (3 - 2 * clamped);
 
-setScrollProgress(eased);
+      setScrollProgress(eased);
     };
 
     handleScroll();
@@ -92,22 +97,24 @@ setScrollProgress(eased);
     setWorkOpen(false);
   };
 
-const projectLabels = {
-  body: content.work.body.title.join(" "),
-  objects: content.work.objects.title.join(" "),
-  portrait: content.work.portrait.title.join(" "),
-  faces: content.work.faces.title.join(" "),
-  motorsport: content.work.motorsport.title,
-};
+  const projectLabels = {
+    body: content.work.body.title.join(" "),
+    objects: content.work.objects.title.join(" "),
+    portrait: content.work.portrait.title.join(" "),
+    faces: content.work.faces.title.join(" "),
+    motorsport: content.work.motorsport.title,
+  };
 
   return (
-    <header className={`header ${open ? "menuOpen" : ""}`}>
+    <header
+      className={`header ${open ? "menuOpen" : ""}`}
+    >
       <Link
-  href={isEnglish ? "/en" : "/"}
-  className="logo"
-  onClick={closeMenu}
-  aria-label="ONERABBIT"
->
+        href={isEnglish ? "/en" : "/"}
+        className="logo"
+        onClick={closeMenu}
+        aria-label="ONERABBIT"
+      >
         <div
           className="headerLogoTransition"
           style={
@@ -131,82 +138,118 @@ const projectLabels = {
         </div>
       </Link>
 
-      <nav className="nav" aria-label="Main navigation">
-        
-<div
-  className="workNavItem"
-  onMouseEnter={() => setWorkOpen(true)}
-  onMouseLeave={() => setWorkOpen(false)}
->
-  <button
-    type="button"
-    className="workToggle"
-    aria-expanded={workOpen}
-    aria-haspopup="true"
-  >
-    {content.nav.work}
-  </button>
+      <nav
+        className="nav"
+        aria-label="Main navigation"
+      >
+        <div
+          className="workNavItem"
+          onMouseEnter={() => setWorkOpen(true)}
+          onMouseLeave={() => setWorkOpen(false)}
+        >
+          <button
+            type="button"
+            className="workToggle"
+            aria-expanded={workOpen}
+            aria-haspopup="true"
+          >
+            {content.nav.work}
+          </button>
 
-  <div
-    className={`workDropdown ${workOpen ? "isOpen" : ""}`}
-    role="menu"
-  >
+          <div
+            className={`workDropdown ${
+              workOpen ? "isOpen" : ""
+            }`}
+            role="menu"
+          >
+            {projects.map((project, index) => (
+              <Link
+                key={project.href}
+                href={projectHref(project.href)}
+                role="menuitem"
+                onClick={closeMenu}
+              >
+                <span>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
 
-{projects.map((project, index) => (
-  <Link
-    key={project.href}
-    href={isEnglish ? `/en${project.href}` : project.href}
-    role="menuitem"
-    onClick={closeMenu}
-  >
-    <span>{String(index + 1).padStart(2, "0")}</span>
-    <strong>{projectLabels[project.key]}</strong>
-  </Link>
-))}
-
-
+                <strong>
+                  {projectLabels[project.key]}
+                </strong>
+              </Link>
+            ))}
           </div>
         </div>
 
         <a
-  href={isEnglish ? "/en#about" : "/#about"}
-  onClick={closeMenu}
->
-  {content.nav.about}
-</a>
+          href={
+            isEnglish
+              ? "/en#about"
+              : "/#about"
+          }
+          onClick={closeMenu}
+        >
+          {content.nav.about}
+        </a>
 
         <a
-  href={isEnglish ? "/en#contact" : "/#contact"}
-  onClick={closeMenu}
->
-  {content.nav.contact}
-</a>
+          href={
+            isEnglish
+              ? "/en#contact"
+              : "/#contact"
+          }
+          onClick={closeMenu}
+        >
+          {content.nav.contact}
+        </a>
       </nav>
 
-<div className="languageSwitch">
-  <Link
-    href="/"
-    className={!isEnglish ? "active" : ""}
-    onClick={closeMenu}
-  >
-    ES
-  </Link>
+      {/* =====================================================
+          LANGUAGE SWITCH
+          ===================================================== */}
 
-  <span>/</span>
+      <div className="languageSwitch">
+        <Link
+          href={
+            isEnglish
+              ? languageHref
+              : pathname
+          }
+          className={
+            !isEnglish ? "active" : ""
+          }
+          onClick={closeMenu}
+        >
+          ES
+        </Link>
 
-<Link
-  href={languageHref}
-  className={isEnglish ? "active" : ""}
-  onClick={closeMenu}
->
-  EN
-</Link>
-</div>
+        <span>/</span>
+
+        <Link
+          href={
+            !isEnglish
+              ? languageHref
+              : pathname
+          }
+          className={
+            isEnglish ? "active" : ""
+          }
+          onClick={closeMenu}
+        >
+          EN
+        </Link>
+      </div>
 
       <button
         className="menuButton"
-        onClick={() => setOpen((value) => !value)}
-        aria-label={open ? "Close menu" : "Open menu"}
+        onClick={() =>
+          setOpen((value) => !value)
+        }
+        aria-label={
+          open
+            ? "Close menu"
+            : "Open menu"
+        }
         aria-expanded={open}
       >
         <span />
@@ -214,46 +257,81 @@ const projectLabels = {
       </button>
 
       <div className="mobileMenu">
-        <div className={`mobileWork ${workOpen ? "isOpen" : ""}`}>
+        <div
+          className={`mobileWork ${
+            workOpen ? "isOpen" : ""
+          }`}
+        >
           <button
             type="button"
             className="mobileWorkToggle"
-            onClick={() => setWorkOpen((value) => !value)}
+            onClick={() =>
+              setWorkOpen(
+                (value) => !value
+              )
+            }
             aria-expanded={workOpen}
           >
-            <span>{content.nav.work}</span>
-            <span>{workOpen ? "−" : "+"}</span>
+            <span>
+              {content.nav.work}
+            </span>
+
+            <span>
+              {workOpen ? "−" : "+"}
+            </span>
           </button>
 
           <div className="mobileWorkList">
-            {projects.map((project, index) => (
-              <Link
-                key={project.href}
-                href={isEnglish ? `/en${project.href}` : project.href}
-                onClick={closeMenu}
-              >
-                
-<span>{String(index + 1).padStart(2, "0")}</span>
-<strong>{projectLabels[project.key]}</strong>
+            {projects.map(
+              (project, index) => (
+                <Link
+                  key={project.href}
+                  href={projectHref(
+                    project.href
+                  )}
+                  onClick={closeMenu}
+                >
+                  <span>
+                    {String(index + 1).padStart(
+                      2,
+                      "0"
+                    )}
+                  </span>
 
-              </Link>
-            ))}
+                  <strong>
+                    {
+                      projectLabels[
+                        project.key
+                      ]
+                    }
+                  </strong>
+                </Link>
+              )
+            )}
           </div>
         </div>
 
         <a
-  href={isEnglish ? "/en#about" : "/#about"}
-  onClick={closeMenu}
->
-  {content.nav.about}
-</a>
+          href={
+            isEnglish
+              ? "/en#about"
+              : "/#about"
+          }
+          onClick={closeMenu}
+        >
+          {content.nav.about}
+        </a>
 
         <a
-  href={isEnglish ? "/en#contact" : "/#contact"}
-  onClick={closeMenu}
->
-  {content.nav.contact}
-</a>
+          href={
+            isEnglish
+              ? "/en#contact"
+              : "/#contact"
+          }
+          onClick={closeMenu}
+        >
+          {content.nav.contact}
+        </a>
       </div>
     </header>
   );

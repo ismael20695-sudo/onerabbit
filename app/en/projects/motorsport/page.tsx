@@ -1,6 +1,10 @@
+
 import type { Metadata } from "next";
 import Motorsport from "@/app/projects/motorsport/page";
 import en from "@/app/content/en";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: "Motorsport Photography",

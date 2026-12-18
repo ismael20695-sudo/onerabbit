@@ -1,6 +1,10 @@
+
 import type { Metadata } from "next";
 import ObjectsPerformance from "@/app/projects/objects-performance/page";
 import en from "@/app/content/en";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: "Objects & Performance",
