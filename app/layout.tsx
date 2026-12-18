@@ -1,7 +1,6 @@
 
 import type { Metadata } from "next";
 import "./globals.css";
-import Script from "next/script";
 import SmoothScroll from "./components/animations/SmoothScroll";
 import Loader from "./components/animations/Loader";
 import RouteTransition from "./components/animations/RouteTransition";
@@ -9,6 +8,7 @@ import Footer from "./components/Footer";
 import { Instrument_Serif, Inter } from "next/font/google";
 import { SiteStructuredData } from "./components/StructuredData";
 import HtmlLanguage from "./components/HtmlLanguage";
+import CookieConsent from "./components/privacy/CookieConsent";
 
 const instrument = Instrument_Serif({
   weight: "400",
@@ -81,21 +81,6 @@ export default function RootLayout({
 
         <HtmlLanguage />
 
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-PGHHQ0WE6N"
-          strategy="afterInteractive"
-        />
-
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-PGHHQ0WE6N');
-          `}
-        </Script>
-
         <SiteStructuredData />
 
         <Loader />
@@ -107,6 +92,9 @@ export default function RootLayout({
 
           <Footer />
         </SmoothScroll>
+
+        <CookieConsent />
+
       </body>
     </html>
   );

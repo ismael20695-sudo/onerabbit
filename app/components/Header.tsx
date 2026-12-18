@@ -1,8 +1,9 @@
+
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import es from "../content/es";
 
 type ProjectKey =
@@ -62,6 +63,39 @@ export default function Header({
   const [open, setOpen] = useState(false);
   const [workOpen, setWorkOpen] = useState(false);
 
+  const workCloseTimer = useRef<
+    ReturnType<typeof setTimeout> | null
+  >(null);
+
+  function cancelWorkClose() {
+    if (workCloseTimer.current !== null) {
+      clearTimeout(workCloseTimer.current);
+      workCloseTimer.current = null;
+    }
+  }
+
+  function openWorkMenu() {
+    cancelWorkClose();
+    setWorkOpen(true);
+  }
+
+  function scheduleWorkClose() {
+    cancelWorkClose();
+
+    workCloseTimer.current = setTimeout(() => {
+      setWorkOpen(false);
+      workCloseTimer.current = null;
+    }, 350);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (workCloseTimer.current !== null) {
+        clearTimeout(workCloseTimer.current);
+      }
+    };
+  }, []);
+
   useEffect(() => {
     const handleScroll = () => {
       const start = 0;
@@ -93,6 +127,7 @@ export default function Header({
   }, []);
 
   const closeMenu = () => {
+    cancelWorkClose();
     setOpen(false);
     setWorkOpen(false);
   };
@@ -144,8 +179,8 @@ export default function Header({
       >
         <div
           className="workNavItem"
-          onMouseEnter={() => setWorkOpen(true)}
-          onMouseLeave={() => setWorkOpen(false)}
+          onMouseEnter={openWorkMenu}
+          onMouseLeave={scheduleWorkClose}
         >
           <button
             type="button"
@@ -161,6 +196,8 @@ export default function Header({
               workOpen ? "isOpen" : ""
             }`}
             role="menu"
+            onMouseEnter={openWorkMenu}
+            onMouseLeave={scheduleWorkClose}
           >
             {projects.map((project, index) => (
               <Link
@@ -265,11 +302,10 @@ export default function Header({
           <button
             type="button"
             className="mobileWorkToggle"
-            onClick={() =>
-              setWorkOpen(
-                (value) => !value
-              )
-            }
+            onClick={() => {
+              cancelWorkClose();
+              setWorkOpen((value) => !value);
+            }}
             aria-expanded={workOpen}
           >
             <span>

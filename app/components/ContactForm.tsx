@@ -1,6 +1,9 @@
+
 "use client";
 
 import { FormEvent, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import es from "../content/es";
 
 type ContactContent = typeof es;
@@ -10,6 +13,12 @@ export default function ContactForm({
 }: {
   content: ContactContent;
 }) {
+  const pathname = usePathname();
+
+  const isEnglish =
+    pathname === "/en" ||
+    pathname?.startsWith("/en/");
+
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
   >("idle");
@@ -184,6 +193,23 @@ export default function ContactForm({
           autoComplete="off"
         />
       </div>
+
+      <p className="contactPrivacyNotice">
+        {isEnglish
+          ? "Data controller: Ismael Villaverde Martínez (ONERABBIT). Your data will be processed to respond to your enquiry and manage your project request, based on pre-contractual measures or legitimate interest in responding to general enquiries. You may exercise your data protection rights at hello@onerabbit.studio. Further information in our "
+          : "Responsable: Ismael Villaverde Martínez (ONERABBIT). Trataremos tus datos para responder a tu consulta y gestionar tu solicitud de proyecto, sobre la base de medidas precontractuales o del interés legítimo en atender consultas generales. Puedes ejercer tus derechos de protección de datos en hello@onerabbit.studio. Más información en nuestra "}
+
+        <Link
+          href={isEnglish ? "/en/privacy" : "/privacidad"}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {isEnglish
+            ? "privacy policy"
+            : "política de privacidad"}
+        </Link>
+        .
+      </p>
 
       <button
         type="submit"

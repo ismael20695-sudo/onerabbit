@@ -2,6 +2,15 @@ import { NextResponse } from "next/server";
 
 const BREVO_API_URL = "https://api.brevo.com/v3/smtp/email";
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -92,7 +101,7 @@ export async function POST(request: Request) {
             Name
           </div>
           <div style="font-size: 16px;">
-            ${safeName}
+           ${escapeHtml(safeName)}
           </div>
         </div>
 
@@ -101,7 +110,7 @@ export async function POST(request: Request) {
             Email
           </div>
           <div style="font-size: 16px;">
-            ${safeEmail}
+            ${escapeHtml(safeEmail)}
           </div>
         </div>
 
@@ -110,7 +119,7 @@ export async function POST(request: Request) {
             Project type
           </div>
           <div style="font-size: 16px;">
-            ${projectName}
+            ${escapeHtml(projectName)}
           </div>
         </div>
 
@@ -119,7 +128,7 @@ export async function POST(request: Request) {
             Project date
           </div>
           <div style="font-size: 16px;">
-            ${safeDate}
+            ${escapeHtml(safeDate)}
           </div>
         </div>
 
@@ -129,7 +138,7 @@ export async function POST(request: Request) {
           </div>
 
           <div style="font-size: 16px; line-height: 1.6; white-space: pre-line;">
-            ${safeMessage}
+            ${escapeHtml(safeMessage)}
           </div>
         </div>
 
