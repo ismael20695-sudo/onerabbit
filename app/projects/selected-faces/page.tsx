@@ -151,24 +151,27 @@ function imageStyle(
   };
 }
 
-export const metadata: Metadata = {
-  title: "Selected Faces",
+const title = "Selected Faces | Fotografía de retrato y moda";
 
-  description:
-    "Selected Faces explores identity, gesture and presence through fashion and portrait photography by ONERABBIT.",
+const description =
+  "Selected Faces, serie de fotografía de retrato y moda de ONERABBIT que explora la identidad, el gesto y la presencia visual.";
+
+export const metadata: Metadata = {
+  title,
+  description,
 
   alternates: {
     canonical: "/projects/selected-faces",
     languages: {
-      "es-ES": "/projects/selected-faces",
-      "en-US": "/en/projects/selected-faces",
+      "es": "/projects/selected-faces",
+      "en": "/en/projects/selected-faces",
+      "x-default": "/projects/selected-faces",
     },
   },
 
   openGraph: {
-    title: "Selected Faces — ONERABBIT",
-    description:
-      "Selected Faces explores identity, gesture and presence through fashion and portrait photography by ONERABBIT.",
+    title: `${title} | ONERABBIT`,
+    description,
     url: "/projects/selected-faces",
     siteName: "ONERABBIT",
     type: "website",
@@ -177,18 +180,15 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/ENCINA_11_04_2200401_1.jpg",
-        width: 1200,
-        height: 1500,
-        alt: "Selected Faces fashion portrait photography by ONERABBIT",
+        alt: "Selected Faces, fotografía de retrato y moda de ONERABBIT",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Selected Faces — ONERABBIT",
-    description:
-      "Selected Faces explores identity, gesture and presence through fashion and portrait photography by ONERABBIT.",
+    title: `${title} | ONERABBIT`,
+    description,
     images: ["/images/ENCINA_11_04_2200401_1.jpg"],
   },
 };
@@ -210,13 +210,17 @@ export default async function SelectedFaces({
     <main className="projectPage">
       <ProjectStructuredData
         name="Selected Faces"
-        description="Selected Faces explores identity, gesture and presence through fashion and portrait photography by ONERABBIT."
+        description={
+          isEnglish
+            ? "Selected Faces is a fashion and portrait photography series by ONERABBIT exploring identity, gesture and visual presence."
+            : description
+        }
         url={
           isEnglish
             ? "https://www.onerabbit.studio/en/projects/selected-faces"
             : "https://www.onerabbit.studio/projects/selected-faces"
         }
-        image="https://www.onerabbit.studio/images/ENCINA_11_04_2200401_1.jpg"
+        image={new URL(facesData.hero.src, "https://www.onerabbit.studio").href}
         inLanguage={isEnglish ? "en" : "es"}
       />
 

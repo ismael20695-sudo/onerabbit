@@ -1,3 +1,4 @@
+
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -11,28 +12,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "motorsport",
   ];
 
-  return [
+  const pages = [
     {
-      url: baseUrl,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/en`,
-      changeFrequency: "monthly",
-      priority: 1,
+      es: `${baseUrl}/`,
+      en: `${baseUrl}/en`,
     },
 
     ...projects.map((project) => ({
-      url: `${baseUrl}/projects/${project}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
-    })),
-
-    ...projects.map((project) => ({
-      url: `${baseUrl}/en/projects/${project}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
+      es: `${baseUrl}/projects/${project}`,
+      en: `${baseUrl}/en/projects/${project}`,
     })),
   ];
+
+  return pages.flatMap(({ es, en }) => {
+    const alternates = {
+      languages: {
+        "es": es,
+        "en": en,
+        "x-default": es,
+      },
+    };
+
+    return [
+      {
+        url: es,
+        alternates,
+      },
+      {
+        url: en,
+        alternates,
+      },
+    ];
+  });
 }

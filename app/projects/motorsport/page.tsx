@@ -28,55 +28,45 @@ export const revalidate = 0;
    METADATA
    ========================================================= */
 
-export const metadata: Metadata = {
-  title: "Motorsport Photography",
+const title =
+  "Motorsport | Fotografía de automovilismo y competición";
 
-  description:
-    "Motorsport photography exploring speed, racing, machinery and human presence through action and documentary imagery by ONERABBIT.",
+const description =
+  "Serie de fotografía de automovilismo y competición de ONERABBIT que explora la velocidad, la mecánica y el factor humano desde una mirada documental.";
+
+export const metadata: Metadata = {
+  title,
+  description,
 
   alternates: {
     canonical: "/projects/motorsport",
-
     languages: {
-      "es-ES": "/projects/motorsport",
-      "en-US": "/en/projects/motorsport",
+      "es": "/projects/motorsport",
+      "en": "/en/projects/motorsport",
+      "x-default": "/projects/motorsport",
     },
   },
 
   openGraph: {
-    title: "Motorsport Photography — ONERABBIT",
-
-    description:
-      "Motorsport photography exploring speed, racing, machinery and human presence through action and documentary imagery by ONERABBIT.",
-
+    title: `${title} | ONERABBIT`,
+    description,
     url: "/projects/motorsport",
-
     siteName: "ONERABBIT",
-
     type: "website",
-
     locale: "es_ES",
-
     alternateLocale: ["en_US"],
-
     images: [
       {
         url: "/images/MOTORSPORT-HERO.jpg",
-        width: 1600,
-        height: 900,
-        alt: "Motorsport racing photography by ONERABBIT",
+        alt: "Fotografía de automovilismo de ONERABBIT",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-
-    title: "Motorsport Photography — ONERABBIT",
-
-    description:
-      "Motorsport photography exploring speed, racing, machinery and human presence through action and documentary imagery by ONERABBIT.",
-
+    title: `${title} | ONERABBIT`,
+    description,
     images: ["/images/MOTORSPORT-HERO.jpg"],
   },
 };
@@ -418,14 +408,21 @@ export default async function Motorsport({
           ===================================================== */}
 
       <ProjectStructuredData
-        name="Motorsport Photography"
-        description="Motorsport photography exploring speed, racing, machinery and human presence through action and documentary imagery by ONERABBIT."
+        name="Motorsport"
+        description={
+          isEnglish
+            ? "Motorsport photography by ONERABBIT exploring racing, speed, machinery and human presence through editorial and documentary imagery."
+            : description
+        }
         url={
           isEnglish
             ? "https://www.onerabbit.studio/en/projects/motorsport"
             : "https://www.onerabbit.studio/projects/motorsport"
         }
-        image="https://www.onerabbit.studio/images/MOTORSPORT-HERO.jpg"
+        image={new URL(
+          motorsportData.hero.src || "/images/MOTORSPORT-HERO.jpg",
+          "https://www.onerabbit.studio"
+        ).href}
         inLanguage={
           isEnglish ? "en" : "es"
         }

@@ -108,76 +108,46 @@ async function getBodyLanguageData() {
   }
 }
 
-export const metadata: Metadata = {
-  title:
-    "Body Language",
+const seoTitle = "Body Language | Fotografía editorial y de moda";
+const seoDescriptionEs =
+  "Body Language, serie de fotografía editorial y de moda de ONERABBIT que explora el movimiento, el gesto y la expresión corporal.";
+const seoDescriptionEn =
+  "Body Language is an editorial and fashion photography series by ONERABBIT exploring movement, gesture and human expression.";
 
-  description:
-    "Body Language explores movement, gesture and human expression through independent photography by ONERABBIT.",
+export const metadata: Metadata = {
+  title: seoTitle,
+  description: seoDescriptionEs,
 
   alternates: {
-    canonical:
-      "/projects/body-language",
-
+    canonical: "/projects/body-language",
     languages: {
-      "es-ES":
-        "/projects/body-language",
-
-      "en-US":
-        "/en/projects/body-language",
+      es: "/projects/body-language",
+      en: "/en/projects/body-language",
+      "x-default": "/projects/body-language",
     },
   },
 
   openGraph: {
-    title:
-      "Body Language — ONERABBIT",
-
-    description:
-      "Body Language explores movement, gesture and human expression through independent photography by ONERABBIT.",
-
-    url:
-      "/projects/body-language",
-
-    siteName:
-      "ONERABBIT",
-
-    type:
-      "website",
-
-    locale:
-      "es_ES",
-
-    alternateLocale: [
-      "en_US",
-    ],
-
+    title: `${seoTitle} | ONERABBIT`,
+    description: seoDescriptionEs,
+    url: "/projects/body-language",
+    siteName: "ONERABBIT",
+    type: "website",
+    locale: "es_ES",
+    alternateLocale: ["en_US"],
     images: [
       {
-        url:
-          "/images/HECTOR_10_9_2300501.jpg",
-
-        width: 1200,
-        height: 1500,
-
-        alt:
-          "Body Language photography by ONERABBIT",
+        url: "/images/HECTOR_10_9_2300501.jpg",
+        alt: "Body Language, fotografía editorial de ONERABBIT",
       },
     ],
   },
 
   twitter: {
-    card:
-      "summary_large_image",
-
-    title:
-      "Body Language — ONERABBIT",
-
-    description:
-      "Body Language explores movement, gesture and human expression through independent photography by ONERABBIT.",
-
-    images: [
-      "/images/HECTOR_10_9_2300501.jpg",
-    ],
+    card: "summary_large_image",
+    title: `${seoTitle} | ONERABBIT`,
+    description: seoDescriptionEs,
+    images: ["/images/HECTOR_10_9_2300501.jpg"],
   },
 };
 
@@ -196,13 +166,13 @@ export default async function BodyLanguage({
 
       <ProjectStructuredData
         name="Body Language"
-        description="Body Language explores movement, gesture and human expression through independent photography by ONERABBIT."
+        description={isEnglish ? seoDescriptionEn : seoDescriptionEs}
         url={
           isEnglish
             ? "https://www.onerabbit.studio/en/projects/body-language"
             : "https://www.onerabbit.studio/projects/body-language"
         }
-        image="https://www.onerabbit.studio/images/HECTOR_10_9_2300501.jpg"
+        image={new URL(bodyData.hero.src, "https://www.onerabbit.studio").href}
         inLanguage={
           isEnglish
             ? "en"

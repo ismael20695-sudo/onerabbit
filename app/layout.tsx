@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import "./globals.css";
 import Script from "next/script";
@@ -7,7 +8,7 @@ import RouteTransition from "./components/animations/RouteTransition";
 import Footer from "./components/Footer";
 import { Instrument_Serif, Inter } from "next/font/google";
 import { SiteStructuredData } from "./components/StructuredData";
-
+import HtmlLanguage from "./components/HtmlLanguage";
 
 const instrument = Instrument_Serif({
   weight: "400",
@@ -20,29 +21,34 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+const title =
+  "ONERABBIT | Fotografía editorial, moda y publicidad";
+
+const description =
+  "Estudio independiente de fotografía editorial, moda, retrato, producto y motorsport para marcas, agencias y proyectos creativos.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.onerabbit.studio"),
 
   title: {
-    default: "ONERABBIT — Fotografía",
-    template: "%s — ONERABBIT",
+    default: title,
+    template: "%s | ONERABBIT",
   },
 
-  description:
-    "Práctica independiente de fotografía centrada en retrato, moda, producto y cultura visual.",
+  description,
 
   alternates: {
     canonical: "/",
     languages: {
-      "es-ES": "/",
-      "en-US": "/en",
+      "es": "/",
+      "en": "/en",
+      "x-default": "/",
     },
   },
 
   openGraph: {
-    title: "ONERABBIT — Fotografía",
-    description:
-      "Práctica independiente de fotografía centrada en retrato, moda, producto y cultura visual.",
+    title,
+    description,
     url: "/",
     siteName: "ONERABBIT",
     locale: "es_ES",
@@ -50,7 +56,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/opengraph-image.jpg",
-        alt: "ONERABBIT — Fotografía",
+        alt: "ONERABBIT Estudio de Fotografía",
       },
     ],
     type: "website",
@@ -58,9 +64,8 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "ONERABBIT — Fotografía",
-    description:
-      "Práctica independiente de fotografía centrada en retrato, moda, producto y cultura visual.",
+    title,
+    description,
     images: ["/opengraph-image.jpg"],
   },
 };
@@ -73,6 +78,9 @@ export default function RootLayout({
   return (
     <html lang="es" data-scroll-behavior="smooth">
       <body className={`${instrument.variable} ${inter.variable}`}>
+
+        <HtmlLanguage />
+
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-PGHHQ0WE6N"
           strategy="afterInteractive"
@@ -88,7 +96,7 @@ export default function RootLayout({
           `}
         </Script>
 
-<SiteStructuredData />
+        <SiteStructuredData />
 
         <Loader />
 

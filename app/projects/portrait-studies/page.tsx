@@ -148,24 +148,24 @@ function imageStyle(
   };
 }
 
+const seoTitle = "Portrait Studies | Fotografía de retrato editorial";
+const seoDescription =
+  "Portrait Studies, serie de retrato editorial de ONERABBIT que explora la identidad, el gesto, la luz y la presencia visual.";
+
 export const metadata: Metadata = {
-  title: "Portrait Studies",
-
-  description:
-    "Portrait Studies explores identity, gesture, light and visual presence through editorial portrait photography by ONERABBIT.",
-
+  title: seoTitle,
+  description: seoDescription,
   alternates: {
     canonical: "/projects/portrait-studies",
     languages: {
-      "es-ES": "/projects/portrait-studies",
-      "en-US": "/en/projects/portrait-studies",
+      es: "/projects/portrait-studies",
+      en: "/en/projects/portrait-studies",
+      "x-default": "/projects/portrait-studies",
     },
   },
-
   openGraph: {
-    title: "Portrait Studies — ONERABBIT",
-    description:
-      "Portrait Studies explores identity, gesture, light and visual presence through editorial portrait photography by ONERABBIT.",
+    title: `${seoTitle} | ONERABBIT`,
+    description: seoDescription,
     url: "/projects/portrait-studies",
     siteName: "ONERABBIT",
     type: "website",
@@ -174,18 +174,14 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/ALBA_27_10_2301356.jpg",
-        width: 1200,
-        height: 1500,
-        alt: "Portrait Studies photography by ONERABBIT",
+        alt: "Retrato editorial de Portrait Studies por ONERABBIT",
       },
     ],
   },
-
   twitter: {
     card: "summary_large_image",
-    title: "Portrait Studies — ONERABBIT",
-    description:
-      "Portrait Studies explores identity, gesture, light and visual presence through editorial portrait photography by ONERABBIT.",
+    title: `${seoTitle} | ONERABBIT`,
+    description: seoDescription,
     images: ["/images/ALBA_27_10_2301356.jpg"],
   },
 };
@@ -207,13 +203,17 @@ export default async function PortraitStudies({
     <main className="projectPage">
       <ProjectStructuredData
         name="Portrait Studies"
-        description="Portrait Studies explores identity, gesture, light and visual presence through editorial portrait photography by ONERABBIT."
+        description={
+          isEnglish
+            ? "Portrait Studies explores identity, gesture, light and visual presence through editorial portrait photography by ONERABBIT."
+            : seoDescription
+        }
         url={
           isEnglish
             ? "https://www.onerabbit.studio/en/projects/portrait-studies"
             : "https://www.onerabbit.studio/projects/portrait-studies"
         }
-        image="https://www.onerabbit.studio/images/ALBA_27_10_2301356.jpg"
+        image={new URL(portraitData.hero.src, "https://www.onerabbit.studio").href}
         inLanguage={isEnglish ? "en" : "es"}
       />
 

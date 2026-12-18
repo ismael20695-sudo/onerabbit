@@ -6,24 +6,29 @@ import en from "@/app/content/en";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export const metadata: Metadata = {
-  title: "Objects & Performance",
+const title =
+  "Objects & Performance | Product & Commercial Photography";
 
-  description:
-    "Objects & Performance explores material, form and performance through product and still life photography by ONERABBIT.",
+const description =
+  "Objects & Performance is a product and still life photography series by ONERABBIT exploring material, form and performance through an editorial perspective.";
+
+export const metadata: Metadata = {
+  title,
+
+  description,
 
   alternates: {
     canonical: "/en/projects/objects-performance",
     languages: {
-      "es-ES": "/projects/objects-performance",
-      "en-US": "/en/projects/objects-performance",
+      "es": "/projects/objects-performance",
+      "en": "/en/projects/objects-performance",
+      "x-default": "/projects/objects-performance",
     },
   },
 
   openGraph: {
-    title: "Objects & Performance — ONERABBIT",
-    description:
-      "Objects & Performance explores material, form and performance through product and still life photography by ONERABBIT.",
+    title: `${title} | ONERABBIT`,
+    description,
     url: "/en/projects/objects-performance",
     siteName: "ONERABBIT",
     type: "website",
@@ -34,16 +39,15 @@ export const metadata: Metadata = {
         url: "/images/2_Adizero.jpg",
         width: 1200,
         height: 1200,
-        alt: "Objects & Performance photography by ONERABBIT",
+        alt: "Objects & Performance product photography by ONERABBIT",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Objects & Performance — ONERABBIT",
-    description:
-      "Objects & Performance explores material, form and performance through product and still life photography by ONERABBIT.",
+    title: `${title} | ONERABBIT`,
+    description,
     images: ["/images/2_Adizero.jpg"],
   },
 };

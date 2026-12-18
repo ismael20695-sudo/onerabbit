@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
 import FadeUp from "./components/animations/FadeUp";
 import HomeRevealImage from "./components/animations/HomeRevealImage";
 import Parallax from "./components/animations/Parallax";
@@ -19,37 +18,6 @@ import es from "./content/es";
 
 
 
-export const metadata: Metadata = {
-  title: "ONERABBIT — Photography, Editorial & Visual Direction",
-  description:
-    "ONERABBIT is an independent photography practice based in Spain, working across portrait, fashion, editorial, product, visual culture and motorsport.",
-  alternates: {
-    canonical: "https://www.onerabbit.studio/",
-  },
-  openGraph: {
-    title: "ONERABBIT — Photography, Editorial & Visual Direction",
-    description:
-      "Independent photography practice working across portrait, fashion, editorial, product, visual culture and motorsport.",
-    url: "https://www.onerabbit.studio/",
-    siteName: "ONERABBIT",
-    type: "website",
-    images: [
-      {
-        url: "https://www.onerabbit.studio/images/1000_BIRKENSTOCK.jpg",
-        width: 1200,
-        height: 800,
-        alt: "ONERABBIT photography",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "ONERABBIT — Photography, Editorial & Visual Direction",
-    description:
-      "Independent photography practice working across portrait, fashion, editorial, product, visual culture and motorsport.",
-    images: ["https://www.onerabbit.studio/images/1000_BIRKENSTOCK.jpg"],
-  },
-};
 
 export default function Home({
   content = es,
@@ -66,39 +34,7 @@ export default function Home({
 
     <main>
 
-<script
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{
-    __html: JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://www.onerabbit.studio/#organization",
-"name": "ONERABBIT",
-"url": "https://www.onerabbit.studio/",
-"logo": "https://www.onerabbit.studio/ISOTIPO-02.svg",
-          "description":
-            "Independent photography practice focused on portrait, fashion, product and visual culture.",
-          "email": "hello@onerabbit.studio",
-"sameAs": [
-  "https://www.instagram.com/onerabbit.studio/",
-  "https://www.instagram.com/onerabbit.motorsport/"
-]
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://www.onerabbit.studio/#website",
-          "url": "https://www.onerabbit.studio/",
-          "name": "ONERABBIT",
-          "publisher": {
-            "@id": "https://www.onerabbit.studio/#organization"
-          }
-        }
-      ]
-    }).replace(/</g, "\\u003c"),
-  }}
-/>
+
 
 <Header />
 
@@ -109,9 +45,10 @@ export default function Home({
       <Parallax speed={0.08}>
         <Image
           src="/images/1000_BIRKENSTOCK.jpg"
-          alt="ONERABBIT photography"
+          alt={isEnglish ? "ONERABBIT product photography" : "Fotografía de producto de ONERABBIT"}
           fill
           priority
+          sizes="100vw"
           className="heroImage"
         />
       </Parallax>
@@ -126,11 +63,11 @@ export default function Home({
   </p>
 
   <div className="heroLogoBlock">
-    <h2>
+    <h1>
       {content.hero.title[0]}
       <br />
       {content.hero.title[1]}
-    </h2>
+    </h1>
   </div>
 
   <div className="heroSignature">
@@ -208,9 +145,8 @@ export default function Home({
       <HomeCaseImage layoutId="portrait-image">
         <Image
           src="/images/ALBA_27_10_2301356.jpg"
-          alt="Portrait Studies"
+          alt={isEnglish ? "Portrait Studies editorial portrait photography" : "Portrait Studies, retrato editorial"}
           fill
-          priority
           className="homeCasePhoto portraitHomeImage"
           sizes="100vw"
         />
@@ -278,7 +214,7 @@ export default function Home({
       <HomeCaseImage layoutId="body-image">
         <Image
           src="/images/HECTOR_10_9_2300501.jpg"
-          alt="Body Language"
+          alt={isEnglish ? "Body Language" : "Body Language, fotografía editorial"}
           fill
           className="homeCasePhoto homeBodyMainPhoto"
           sizes="(max-width: 800px) 100vw, 70vw"
@@ -298,7 +234,7 @@ export default function Home({
         <div className="homeBodySecondaryImage">
           <Image
             src="/images/SOFI_12_09_2300142.jpg"
-            alt="Body Language detail"
+            alt={isEnglish ? "Body Language detail" : "Detalle de Body Language"}
             fill
             className="homeBodySecondaryPhoto"
             sizes="(max-width: 800px) 55vw, 24vw"
@@ -374,7 +310,7 @@ export default function Home({
       <HomeCaseImage layoutId="product-image">
         <Image
           src="/images/2_Adizero.jpg"
-          alt="Objects & Performance"
+          alt={isEnglish ? "Objects & Performance" : "Objects & Performance, fotografía de producto"}
           fill
           className="homeCasePhoto homeObjectsMainPhoto"
           sizes="(max-width: 800px) 100vw, 82vw"
@@ -390,7 +326,7 @@ export default function Home({
         <div className="homeObjectsDetailFrame">
           <Image
             src="/images/1000_BIRKENSTOCK.jpg"
-            alt="Product detail"
+            alt={isEnglish ? "Product detail" : "Detalle de producto"}
             fill
             className="homeObjectsDetailPhoto"
             sizes="(max-width: 800px) 52vw, 22vw"
@@ -438,7 +374,7 @@ export default function Home({
       <HomeCaseImage layoutId="faces-image">
         <Image
           src="/images/ENCINA_11_04_2200401_1.jpg"
-          alt="Selected Faces"
+          alt={isEnglish ? "Selected Faces" : "Selected Faces, retrato y moda"}
           fill
           className="homeCasePhoto homeFacesPhoto"
           sizes="100vw"
@@ -515,7 +451,7 @@ export default function Home({
       <HomeCaseImage layoutId="motorsport-image">
         <Image
           src="/images/MOTORSPORT-HERO.jpg"
-          alt="Motorsport"
+          alt={isEnglish ? "Motorsport" : "Motorsport, fotografía de competición"}
           fill
           className="homeCasePhoto homeMotorsportPhoto"
           sizes="100vw"
@@ -547,7 +483,7 @@ export default function Home({
       <div className="homeMotorsportDetailFrame">
         <Image
           src="/images/IMG_7868.jpg"
-          alt="Driver inside race car"
+          alt={isEnglish ? "Driver inside race car" : "Piloto dentro de un coche de competición"}
           fill
           className="homeMotorsportDetailPhoto"
           sizes="(max-width: 800px) 52vw, 24vw"
@@ -590,7 +526,6 @@ export default function Home({
     alt="ONERABBIT"
     fill
     sizes="(max-width: 800px) 100vw, 45vw"
-    loading="eager"
     className="aboutPhoto"
   />
 </div>

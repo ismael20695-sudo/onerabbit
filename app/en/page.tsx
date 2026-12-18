@@ -1,24 +1,33 @@
+
 import type { Metadata } from "next";
 import Home from "../page";
 import en from "../content/en";
 
+const title =
+  "ONERABBIT | Editorial, Fashion & Commercial Photography";
+
+const description =
+  "Independent photography studio specialising in editorial, fashion, portrait, product and motorsport photography for brands, agencies and creative projects.";
+
 export const metadata: Metadata = {
-  title: "ONERABBIT — Photography Studio",
-  description:
-    "Independent photography practice focused on portrait, fashion, product and visual culture.",
+  title: {
+    absolute: title,
+  },
+
+  description,
 
   alternates: {
     canonical: "/en",
     languages: {
-      "es-ES": "/",
-      "en-US": "/en",
+      "es": "/",
+      "en": "/en",
+      "x-default": "/",
     },
   },
 
   openGraph: {
-    title: "ONERABBIT — Photography Studio",
-    description:
-      "Independent photography practice focused on portrait, fashion, product and visual culture.",
+    title,
+    description,
     url: "/en",
     siteName: "ONERABBIT",
     locale: "en_US",
@@ -27,16 +36,15 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/opengraph-image.jpg",
-        alt: "ONERABBIT — Photography Studio",
+        alt: "ONERABBIT Photography Studio",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "ONERABBIT — Photography Studio",
-    description:
-      "Independent photography practice focused on portrait, fashion, product and visual culture.",
+    title,
+    description,
     images: ["/opengraph-image.jpg"],
   },
 };

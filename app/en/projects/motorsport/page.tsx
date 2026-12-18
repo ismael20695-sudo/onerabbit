@@ -6,24 +6,29 @@ import en from "@/app/content/en";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export const metadata: Metadata = {
-  title: "Motorsport Photography",
+const title =
+  "Motorsport | Racing & Automotive Photography";
 
-  description:
-    "Motorsport photography exploring speed, racing, machinery and human presence through action and documentary imagery by ONERABBIT.",
+const description =
+  "Motorsport is a racing and automotive photography series by ONERABBIT exploring speed, machinery and human presence through action and documentary imagery.";
+
+export const metadata: Metadata = {
+  title,
+
+  description,
 
   alternates: {
     canonical: "/en/projects/motorsport",
     languages: {
-      "es-ES": "/projects/motorsport",
-      "en-US": "/en/projects/motorsport",
+      "es": "/projects/motorsport",
+      "en": "/en/projects/motorsport",
+      "x-default": "/projects/motorsport",
     },
   },
 
   openGraph: {
-    title: "Motorsport Photography — ONERABBIT",
-    description:
-      "Motorsport photography exploring speed, racing, machinery and human presence through action and documentary imagery by ONERABBIT.",
+    title: `${title} | ONERABBIT`,
+    description,
     url: "/en/projects/motorsport",
     siteName: "ONERABBIT",
     type: "website",
@@ -32,18 +37,15 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/MOTORSPORT-HERO.jpg",
-        width: 1600,
-        height: 900,
-        alt: "Motorsport racing photography by ONERABBIT",
+        alt: "Motorsport racing and automotive photography by ONERABBIT",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Motorsport Photography — ONERABBIT",
-    description:
-      "Motorsport photography exploring speed, racing, machinery and human presence through action and documentary imagery by ONERABBIT.",
+    title: `${title} | ONERABBIT`,
+    description,
     images: ["/images/MOTORSPORT-HERO.jpg"],
   },
 };

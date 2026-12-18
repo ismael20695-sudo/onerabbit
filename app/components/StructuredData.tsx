@@ -1,3 +1,4 @@
+
 type JsonLd = Record<string, unknown>;
 
 function safeJsonLd(data: JsonLd) {
@@ -25,14 +26,43 @@ export function SiteStructuredData() {
         name: "ONERABBIT",
         url: "https://www.onerabbit.studio",
         logo: "https://www.onerabbit.studio/ISOTIPO-02.svg",
-        description:
-          "Independent photography practice focused on portrait, fashion, product and visual culture.",
+
+        email: "hello@onerabbit.studio",
+
+        sameAs: [
+          "https://www.instagram.com/onerabbit.studio/",
+          "https://www.instagram.com/onerabbit.motorsport/",
+        ],
+
+        description: [
+          {
+            "@value":
+              "Estudio independiente de fotografía editorial, moda, retrato, producto y motorsport para marcas, agencias y proyectos creativos.",
+            "@language": "es",
+          },
+          {
+            "@value":
+              "Independent photography studio specialising in editorial, fashion, portrait, product and motorsport photography for brands, agencies and creative projects.",
+            "@language": "en",
+          },
+        ],
+
+        knowsAbout: [
+          "Editorial photography",
+          "Fashion photography",
+          "Commercial photography",
+          "Portrait photography",
+          "Product photography",
+          "Motorsport photography",
+          "Visual culture",
+        ],
       },
       {
         "@type": "WebSite",
         "@id": "https://www.onerabbit.studio/#website",
         name: "ONERABBIT",
         url: "https://www.onerabbit.studio",
+        inLanguage: ["es", "en"],
         publisher: {
           "@id": "https://www.onerabbit.studio/#organization",
         },

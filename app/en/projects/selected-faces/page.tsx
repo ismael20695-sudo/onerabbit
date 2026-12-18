@@ -6,24 +6,29 @@ import en from "@/app/content/en";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export const metadata: Metadata = {
-  title: "Selected Faces",
+const title =
+  "Selected Faces | Fashion & Portrait Photography";
 
-  description:
-    "Selected Faces explores identity, gesture and presence through fashion and portrait photography by ONERABBIT.",
+const description =
+  "Selected Faces is a fashion and portrait photography series by ONERABBIT exploring identity, gesture and visual presence.";
+
+export const metadata: Metadata = {
+  title,
+
+  description,
 
   alternates: {
     canonical: "/en/projects/selected-faces",
     languages: {
-      "es-ES": "/projects/selected-faces",
-      "en-US": "/en/projects/selected-faces",
+      "es": "/projects/selected-faces",
+      "en": "/en/projects/selected-faces",
+      "x-default": "/projects/selected-faces",
     },
   },
 
   openGraph: {
-    title: "Selected Faces — ONERABBIT",
-    description:
-      "Selected Faces explores identity, gesture and presence through fashion and portrait photography by ONERABBIT.",
+    title: `${title} | ONERABBIT`,
+    description,
     url: "/en/projects/selected-faces",
     siteName: "ONERABBIT",
     type: "website",
@@ -32,18 +37,15 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/ENCINA_11_04_2200401_1.jpg",
-        width: 1200,
-        height: 1500,
-        alt: "Selected Faces fashion portrait photography by ONERABBIT",
+        alt: "Selected Faces fashion and portrait photography by ONERABBIT",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Selected Faces — ONERABBIT",
-    description:
-      "Selected Faces explores identity, gesture and presence through fashion and portrait photography by ONERABBIT.",
+    title: `${title} | ONERABBIT`,
+    description,
     images: ["/images/ENCINA_11_04_2200401_1.jpg"],
   },
 };

@@ -145,7 +145,7 @@ height: 64px;
   letter-spacing: 0.15em;
 }
 
-.heroText h1 {
+.heroText h1:not(:where(.heroLogoBlock h1)) {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(56px, 7.8vw, 132px);
@@ -154,7 +154,7 @@ height: 64px;
   line-height: 0.86;
 }
 
-.heroText h2 {
+.heroText :is(h2, h1:where(.heroLogoBlock h1)) {
   margin: 24px 0 0;
   font-family: Georgia, "Times New Roman", serif;
   font-style: normal;
@@ -180,11 +180,11 @@ height: 64px;
     bottom: 12vh;
   }
 
-  .heroText h1 {
+  .heroText h1:not(:where(.heroLogoBlock h1)) {
     font-size: clamp(70px, 22vw, 120px);
   }
 
-  .heroText h2 {
+  .heroText :is(h2, h1:where(.heroLogoBlock h1)) {
     font-size: clamp(24px, 7vw, 40px);
   }
 }
@@ -1769,12 +1769,12 @@ body {
     max-width: 260px;
   }
 
-  .heroText h1 {
+  .heroText h1:not(:where(.heroLogoBlock h1)) {
     font-size: clamp(58px, 19vw, 105px);
     line-height: 0.84;
   }
 
-  .heroText h2 {
+  .heroText :is(h2, h1:where(.heroLogoBlock h1)) {
     margin-top: 20px;
     font-size: clamp(23px, 7vw, 38px);
   }
@@ -2873,7 +2873,7 @@ margin-right:10px;
 
 
   /* título principal más cómodo */
-  .heroText h1 {
+  .heroText h1:not(:where(.heroLogoBlock h1)) {
 
     font-size:clamp(55px,16vw,100px);
 
@@ -2883,7 +2883,7 @@ margin-right:10px;
 
 
   /* texto debajo del título */
-  .heroText h2 {
+  .heroText :is(h2, h1:where(.heroLogoBlock h1)) {
 
     margin-top:25px;
 
@@ -8076,8 +8076,8 @@ left:-30px;
    ONERABBIT TYPOGRAPHY
 ========================= */
 
-.heroText h1,
-.heroText h2,
+.heroText h1:not(:where(.heroLogoBlock h1)),
+.heroText :is(h2, h1:where(.heroLogoBlock h1)),
 .meta h3,
 .manifesto p,
 .aboutLead,
@@ -8211,7 +8211,7 @@ left:-30px;
 }
 
 
-.heroText .heroTitleLogo + h2 {
+.heroText .heroTitleLogo + :is(h2, h1:where(.heroLogoBlock h1)) {
   margin-top: 24px;
 }
 
@@ -8231,7 +8231,7 @@ left:-30px;
 }
 
 
-.heroLogoBlock h2 {
+.heroLogoBlock :is(h1, h2) {
   margin-top: 0;
 }
 
@@ -8266,7 +8266,7 @@ left:-30px;
   }
 
   /* ONERABBIT */
-  .heroText h1 {
+  .heroText h1:not(:where(.heroLogoBlock h1)) {
     margin: 0;
     max-width: 100%;
     font-family: Georgia, "Times New Roman", serif;
@@ -8279,7 +8279,7 @@ left:-30px;
   }
 
   /* Claim */
-  .heroText h2 {
+  .heroText :is(h2, h1:where(.heroLogoBlock h1)) {
     margin: 18px 0 0;
     max-width: 320px;
 
@@ -8506,7 +8506,7 @@ left:-30px;
   filter: brightness(0) invert(1);
 }
 
-.heroLogoBlock h2 {
+.heroLogoBlock :is(h1, h2) {
   margin: 0;
   max-width: 620px;
 }
@@ -8537,7 +8537,7 @@ left:-30px;
     margin-bottom: clamp(14px, 2vw, 24px);
   }
 
-  .heroLogoBlock h2 {
+  .heroLogoBlock :is(h1, h2) {
     max-width: 500px;
     font-size: clamp(27px, 3.4vw, 38px);
     line-height: .98;
@@ -8567,7 +8567,7 @@ left:-30px;
     margin-bottom: 14px;
   }
 
-  .heroLogoBlock h2 {
+  .heroLogoBlock :is(h1, h2) {
     font-size: clamp(25px, 3vw, 34px);
   }
 
@@ -8595,7 +8595,7 @@ left:-30px;
     margin-bottom: 18px;
   }
 
-  .heroLogoBlock h2 {
+  .heroLogoBlock :is(h1, h2) {
     max-width: 320px;
     margin: 0;
     font-size: clamp(25px, 7.2vw, 34px);
@@ -8666,7 +8666,7 @@ left:-30px;
     margin-bottom: 0;
   }
 
-  .heroLogoBlock h2 {
+  .heroLogoBlock :is(h1, h2) {
     margin-top: 100px;
   }
 
@@ -8678,7 +8678,7 @@ left:-30px;
     margin-bottom: 0;
   }
 
-  .heroLogoBlock h2 {
+  .heroLogoBlock :is(h1, h2) {
     margin-top: 88px;
   }
 

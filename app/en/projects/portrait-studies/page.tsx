@@ -6,24 +6,29 @@ import en from "@/app/content/en";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export const metadata: Metadata = {
-  title: "Portrait Studies",
+const title =
+  "Portrait Studies | Editorial Portrait Photography";
 
-  description:
-    "Portrait Studies explores identity, gesture, light and visual presence through editorial portrait photography by ONERABBIT.",
+const description =
+  "Portrait Studies is an editorial portrait photography series by ONERABBIT exploring identity, gesture, light and visual presence.";
+
+export const metadata: Metadata = {
+  title,
+
+  description,
 
   alternates: {
     canonical: "/en/projects/portrait-studies",
     languages: {
-      "es-ES": "/projects/portrait-studies",
-      "en-US": "/en/projects/portrait-studies",
+      "es": "/projects/portrait-studies",
+      "en": "/en/projects/portrait-studies",
+      "x-default": "/projects/portrait-studies",
     },
   },
 
   openGraph: {
-    title: "Portrait Studies — ONERABBIT",
-    description:
-      "Portrait Studies explores identity, gesture, light and visual presence through editorial portrait photography by ONERABBIT.",
+    title: `${title} | ONERABBIT`,
+    description,
     url: "/en/projects/portrait-studies",
     siteName: "ONERABBIT",
     type: "website",
@@ -32,18 +37,15 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/ALBA_27_10_2301356.jpg",
-        width: 1200,
-        height: 1500,
-        alt: "Portrait Studies photography by ONERABBIT",
+        alt: "Portrait Studies editorial portrait photography by ONERABBIT",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Portrait Studies — ONERABBIT",
-    description:
-      "Portrait Studies explores identity, gesture, light and visual presence through editorial portrait photography by ONERABBIT.",
+    title: `${title} | ONERABBIT`,
+    description,
     images: ["/images/ALBA_27_10_2301356.jpg"],
   },
 };
