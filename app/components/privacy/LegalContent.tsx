@@ -477,7 +477,7 @@ export default function LegalContent({
             </div>
 
             <div className="legalCookieItem">
-              <strong>_ga_PGHHQ0WE6N</strong>
+              <strong>_ga_MR6CFZF1MJ</strong>
 
               <p>
                 {isEnglish

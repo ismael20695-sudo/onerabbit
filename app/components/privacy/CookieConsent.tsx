@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
-const GA_ID = "G-PGHHQ0WE6N";
+const GA_ID = "G-MR6CFZF1MJ";
 const STORAGE_KEY = "onerabbit-cookie-consent-v1";
 const CONSENT_DURATION = 180 * 24 * 60 * 60 * 1000;
 
@@ -13,13 +13,13 @@ type Consent = "accepted" | "rejected";
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
-  "ga-disable-G-PGHHQ0WE6N"?: boolean;
+  "ga-disable-G-MR6CFZF1MJ"?: boolean;
 };
 
 function enableAnalytics() {
   const w = window as AnalyticsWindow;
 
-  w["ga-disable-G-PGHHQ0WE6N"] = false;
+  w["ga-disable-G-MR6CFZF1MJ"] = false;
 
   if (document.getElementById("onerabbit-analytics")) {
     return;
@@ -58,7 +58,7 @@ function enableAnalytics() {
 function disableAnalytics() {
   const w = window as AnalyticsWindow;
 
-  w["ga-disable-G-PGHHQ0WE6N"] = true;
+  w["ga-disable-G-MR6CFZF1MJ"] = true;
 
   const cookies = document.cookie.split(";");
 
